@@ -3,7 +3,7 @@ import pandas as pd
 import csv
 
 def import_for_classification(
-        ifname, input_cols=None, target_col=None, classes=None):
+        ifname, input_cols=None, target_col=None, classes=None, **kwargs):
     """
     Imports the iris data-set and generates exploratory plots
 
@@ -21,8 +21,7 @@ def import_for_classification(
     input_cols -- ordered list of input column names
     classes -- ordered list of classes
     """
-    # if no file name is provided then use synthetic data
-    dataframe = pd.read_csv(ifname)
+    dataframe = pd.read_csv(ifname, **kwargs)
     print("dataframe.columns = %r" % (dataframe.columns,) )
     N = dataframe.shape[0]
     # if no target name is supplied we assume it is the last colunmn in the 
